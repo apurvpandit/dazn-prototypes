@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Option 3 — Manage preferences</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .consent-state {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .consent-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--toggle-off);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .consent-dot.on { background: #2a9d2a; }
+
+    /* Data sharing accordion highlight */
+    .accordion.data-sharing-accordion {
+      border: 1.5px solid var(--text-primary);
+    }
+    .accordion.data-sharing-accordion .accordion-header {
+      position: relative;
+    }
+
+    /* Email accordion partner rows */
+    .partner-row { cursor: default; }
+
+    /* Tab strip to switch screens */
+    .screen-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      padding-top: 4px;
+    }
+    .screen-label span {
+      background: var(--text-primary);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 10px;
+    }
+
+    /* Annotation */
+    .annotation {
+      margin-top: 32px;
+      padding: 20px;
+      background: #f8f8f8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .annotation strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Rename callout */
+    .rename-callout {
+      background: #fefce8;
+      border: 1px solid #f5c518;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #7a5c00;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    /* Divider within accordion body */
+    .acc-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html">
+    <div class="logo-box"><span>DAZN</span></div>
+    <span class="header-label">My Account</span>
+  </a>
+  <div class="avatar">K</div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 1: Marketing preferences (top level)
+══════════════════════════════════════════════════════ -->
+<div class="page active" id="screen-mktg">
+
+  <button class="back-btn" onclick="window.location='index.html'">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back
+  </button>
+
+  <h1 class="page-title">Marketing preferences</h1>
+
+  <!-- Marketing -->
+  <p class="section-label">Marketing</p>
+  <div class="card">
+    <div class="card-row">
+      <div class="card-text">
+        <p>Keep up to date with what's coming up on DAZN, special offers, product news and more.</p>
+      </div>
+      <!-- Only label change from existing: "Manage notifications" → "Manage preferences" -->
+      <button class="btn-outline" onclick="goTo('screen-manage')">Manage preferences</button>
+    </div>
+  </div>
+
+  <!-- Other — unchanged -->
+  <p class="section-label">Other</p>
+  <div class="card">
+    <div class="card-row">
+      <div class="card-text">
+        <p>DAZN and its partners use cookies and similar technologies to store and access information on your device, and process your personal data to tailored ads display (both on and off DAZN), personalised content, ad and content measurement, audience insights and product development.</p>
+      </div>
+      <button class="btn-outline">Privacy settings</button>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>What changed from existing</strong>
+    The Marketing preferences page is unchanged except the button label: "Manage notifications" becomes "Manage preferences" to reflect that the sub-page now covers notification channel settings AND data sharing permissions. Tap the button to see the sub-page.
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SCREEN 2: Manage preferences (sub-page)
+══════════════════════════════════════════════════════ -->
+<div class="page" id="screen-manage">
+
+  <button class="back-btn" onclick="goTo('screen-mktg')">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back
+  </button>
+
+  <h1 class="page-title">Manage preferences</h1>
+
+  <div class="rename-callout">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#7a5c00"/><path d="M7 6.5v4M7 4.5v.5" stroke="#7a5c00" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Page renamed from "Manage notifications" to reflect the new Data sharing section
+  </div>
+
+  <!-- Email accordion -->
+  <div class="accordion" id="acc-email">
+    <div class="accordion-header" onclick="toggleAccordion('acc-email')">
+      Email
+      <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="accordion-body">
+
+      <!-- Master toggle -->
+      <div class="master-toggle-row">
+        <span class="master-toggle-label">Turn all on/off</span>
+        <label class="toggle" aria-label="Turn all email on or off">
+          <input type="checkbox" id="email-all">
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <!-- What's on DAZN -->
+      <div class="sub-heading">What's on DAZN</div>
+      <div class="sub-desc">Choose which updates you want to get about DAZN</div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">Coming up</div>
+          <div class="partner-desc">We'll let you know about upcoming events we think you'll like, plus any sports and competitions we add</div>
+        </div>
+        <label class="toggle" aria-label="Coming up">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">Feature updates</div>
+          <div class="partner-desc">Be the first to know when new features drop</div>
+        </div>
+        <label class="toggle" aria-label="Feature updates">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">Special offers</div>
+          <div class="partner-desc">Hear about our best discounts and promotions</div>
+        </div>
+        <label class="toggle" aria-label="Special offers">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <!-- About DAZN partners & affiliates -->
+      <div class="sub-heading">About DAZN partners &amp; affiliates</div>
+      <div class="sub-desc">Choose which updates you want to get about our partners</div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">DAZN Bet</div>
+          <div class="partner-desc">I want to receive betting marketing and promotion communications about DAZN Bet.</div>
+        </div>
+        <label class="toggle" aria-label="DAZN Bet">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">NFL</div>
+          <div class="partner-desc">I want DAZN to share my email address with NFL International LLC and its affiliates to get emails with news, promotions and special offers about their services.</div>
+        </div>
+        <label class="toggle" aria-label="NFL">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">FIBA</div>
+          <div class="partner-desc">I want DAZN to share my email address with Courtside1891 and its affiliates to get emails with news, promotions, and special offers about their services.</div>
+        </div>
+        <label class="toggle" aria-label="FIBA">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">Rally TV</div>
+          <div class="partner-desc">I want DAZN to share my email address with Rally TV and its affiliates to get emails with news, promotions, and special offers about their services.</div>
+        </div>
+        <label class="toggle" aria-label="Rally TV">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">ELF</div>
+          <div class="partner-desc">I want DAZN to share my email address with European League of Football and its affiliates to get emails with news, promotions, and special offers about their services.</div>
+        </div>
+        <label class="toggle" aria-label="ELF">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">FIFA</div>
+          <div class="partner-desc">I want DAZN to share my email address with FIFA, its affiliates and select partners to get occasional emails about news, players, and events.</div>
+        </div>
+        <label class="toggle" aria-label="FIFA marketing emails">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">NHL</div>
+          <div class="partner-desc">I want DAZN to share my email address with the NHL to get emails with news, promotions and special offers about their services.</div>
+        </div>
+        <label class="toggle" aria-label="NHL">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">NHL Member Clubs</div>
+          <div class="partner-desc">I want DAZN to share my email address with the NHL's Member Clubs to get emails with news, promotions and special offers about their services.</div>
+        </div>
+        <label class="toggle" aria-label="NHL Member Clubs">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+    </div><!-- /accordion-body email -->
+  </div><!-- /accordion email -->
+
+  <!-- Push accordion -->
+  <div class="accordion" id="acc-push">
+    <div class="accordion-header" onclick="toggleAccordion('acc-push')">
+      Push
+      <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="accordion-body">
+      <div class="partner-row" style="border-top:none;">
+        <div class="card-text">
+          <div class="partner-name">Coming up</div>
+          <div class="partner-desc">Upcoming events and match reminders</div>
+        </div>
+        <label class="toggle" aria-label="Push coming up">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">Special offers</div>
+          <div class="partner-desc">Deals and promotions relevant to you</div>
+        </div>
+        <label class="toggle" aria-label="Push special offers">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMS accordion -->
+  <div class="accordion" id="acc-sms">
+    <div class="accordion-header" onclick="toggleAccordion('acc-sms')">
+      SMS
+      <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="accordion-body">
+      <div class="partner-row" style="border-top:none;">
+        <div class="card-text">
+          <div class="partner-name">Coming up</div>
+          <div class="partner-desc">Upcoming events and match reminders via text</div>
+        </div>
+        <label class="toggle" aria-label="SMS coming up">
+          <input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data sharing accordion — NEW -->
+  <div class="accordion data-sharing-accordion" id="acc-data">
+    <div class="accordion-header" onclick="toggleAccordion('acc-data')">
+      <span>Data sharing <span class="badge-new">New</span></span>
+      <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="accordion-body">
+
+      <div class="sub-heading">About DAZN partners</div>
+      <div class="sub-desc">Choose which partners can access your viewing data</div>
+
+      <div class="partner-row">
+        <div class="card-text">
+          <div class="partner-name">FIFA</div>
+          <div class="partner-desc">Let DAZN share your FIFA+ viewing data with FIFA so they can personalise your experience across their products. This is separate from FIFA marketing emails.</div>
+          <div class="consent-state">
+            <div class="consent-dot" id="data-dot"></div>
+            <span id="data-state-label">Opted out</span>
+          </div>
+        </div>
+        <label class="toggle" aria-label="FIFA data sharing">
+          <input type="checkbox" id="data-toggle" onchange="updateDataState()">
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+    </div>
+  </div><!-- /accordion data -->
+
+  <div class="annotation">
+    <strong>What changed from existing</strong>
+    The Email, Push and SMS accordions are identical to today. A new "Data sharing" accordion is added at the bottom — same visual pattern, same interaction model. The page is renamed from "Manage notifications" to "Manage preferences" to cover the broader scope. The FIFA data sharing toggle appears only here, distinct from FIFA marketing emails (which remain in the Email accordion above).
+  </div>
+</div><!-- /screen-manage -->
+
+
+<footer>
+  <a href="#">Help</a>
+  <a href="#">Terms &amp; conditions</a>
+  <a href="#">Privacy policy and cookie notice</a>
+  <a href="#">About Us</a>
+  <a href="#">DAZN GROUP</a>
+  <a href="#">DAZN™</a>
+</footer>
+
+<script>
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAccordion(id) {
+  const acc = document.getElementById(id);
+  acc.classList.toggle('open');
+}
+
+function updateDataState() {
+  const toggle = document.getElementById('data-toggle');
+  const dot = document.getElementById('data-dot');
+  const label = document.getElementById('data-state-label');
+  if (toggle.checked) {
+    dot.classList.add('on');
+    label.textContent = 'Opted in';
+  } else {
+    dot.classList.remove('on');
+    label.textContent = 'Opted out';
+  }
+}
+
+// Auto-open the data sharing accordion when page loads so it's visible
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('acc-data').classList.add('open');
+});
+</script>
+</body>
+</html>

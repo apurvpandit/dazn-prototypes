@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Option 1 — Marketing preferences</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .data-sharing-card {
+      background: var(--surface);
+      border: 1.5px solid var(--text-primary);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .data-sharing-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 18px 20px;
+      gap: 16px;
+    }
+    .consent-state {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .consent-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--toggle-off);
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .consent-dot.on { background: #2a9d2a; }
+    .callout {
+      background: #fefce8;
+      border: 1px solid #f5c518;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #7a5c00;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .callout strong { font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html">
+    <div class="logo-box"><span>DAZN</span></div>
+    <span class="header-label">My Account</span>
+  </a>
+  <div class="avatar">K</div>
+</header>
+
+<div class="page active" id="marketing-prefs">
+  <button class="back-btn" onclick="window.location='index.html'">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back
+  </button>
+
+  <h1 class="page-title">Marketing preferences</h1>
+
+  <!-- Marketing -->
+  <p class="section-label">Marketing</p>
+  <div class="card">
+    <div class="card-row">
+      <div class="card-text">
+        <p>Keep up to date with what's coming up on DAZN, special offers, product news and more.</p>
+      </div>
+      <button class="btn-outline">Manage notifications</button>
+    </div>
+  </div>
+
+  <!-- Partner data sharing — NEW -->
+  <div class="section-new-label">
+    Partner data sharing
+    <span class="badge-new">New</span>
+  </div>
+
+  <div class="callout">
+    <strong>What is data sharing?</strong> This is separate from marketing emails. It controls whether DAZN can share your FIFA+ viewing activity with FIFA directly.
+  </div>
+
+  <div class="data-sharing-card">
+    <div class="data-sharing-inner">
+      <div class="card-text">
+        <div class="partner-name">FIFA</div>
+        <p>Let DAZN share your FIFA+ viewing data with FIFA so they can personalise your experience across their products.</p>
+        <div class="consent-state">
+          <div class="consent-dot" id="fifa-dot"></div>
+          <span id="fifa-state-label">Opted out</span>
+        </div>
+      </div>
+      <div class="toggle-wrap">
+        <label class="toggle" aria-label="FIFA data sharing">
+          <input type="checkbox" id="fifa-toggle" onchange="updateFifaState()">
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Other -->
+  <p class="section-label">Other</p>
+  <div class="card">
+    <div class="card-row">
+      <div class="card-text">
+        <p>DAZN and its partners use cookies and similar technologies to store and access information on your device, and process your personal data to tailored ads display (both on and off DAZN), personalised content, ad and content measurement, audience insights and product development.</p>
+      </div>
+      <button class="btn-outline">Privacy settings</button>
+    </div>
+  </div>
+
+  <!-- annotation -->
+  <div style="margin-top:32px; padding:20px; background:#f8f8f8; border:1px solid var(--border); border-radius:8px; font-size:13px; color:var(--text-secondary); line-height:1.6;">
+    <strong style="color:var(--text-primary); display:block; margin-bottom:6px;">What changed from existing</strong>
+    A new "Partner data sharing" section sits between Marketing and Other. The FIFA data sharing toggle is directly visible — no navigation required. The Marketing section and Other section are unchanged. FIFA marketing emails remain inside Manage notifications alongside other partner email toggles.
+  </div>
+</div>
+
+<footer>
+  <a href="#">Help</a>
+  <a href="#">Terms &amp; conditions</a>
+  <a href="#">Privacy policy and cookie notice</a>
+  <a href="#">About Us</a>
+  <a href="#">DAZN GROUP</a>
+  <a href="#">DAZN™</a>
+</footer>
+
+<script>
+function updateFifaState() {
+  const toggle = document.getElementById('fifa-toggle');
+  const dot = document.getElementById('fifa-dot');
+  const label = document.getElementById('fifa-state-label');
+  if (toggle.checked) {
+    dot.classList.add('on');
+    label.textContent = 'Opted in';
+  } else {
+    dot.classList.remove('on');
+    label.textContent = 'Opted out';
+  }
+}
+</script>
+</body>
+</html>
