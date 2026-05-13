@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Option 3 — Manage preferences</title>
+  <title>Option 2 — Manage preferences</title>
   <link rel="stylesheet" href="shared.css">
   <style>
     .consent-state {
@@ -24,74 +24,7 @@
       transition: background 0.2s;
     }
     .consent-dot.on { background: #2a9d2a; }
-
-    /* Data sharing accordion highlight */
-    .accordion.data-sharing-accordion {
-      border: 1.5px solid var(--text-primary);
-    }
-    .accordion.data-sharing-accordion .accordion-header {
-      position: relative;
-    }
-
-    /* Email accordion partner rows */
     .partner-row { cursor: default; }
-
-    /* Tab strip to switch screens */
-    .screen-label {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      padding-top: 4px;
-    }
-    .screen-label span {
-      background: var(--text-primary);
-      color: #fff;
-      padding: 3px 10px;
-      border-radius: 100px;
-      font-size: 10px;
-    }
-
-    /* Annotation */
-    .annotation {
-      margin-top: 32px;
-      padding: 20px;
-      background: #f8f8f8;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    .annotation strong {
-      color: var(--text-primary);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    /* Rename callout */
-    .rename-callout {
-      background: #fefce8;
-      border: 1px solid #f5c518;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 12px;
-      color: #7a5c00;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
-    /* Divider within accordion body */
-    .acc-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
   </style>
 </head>
 <body>
@@ -104,9 +37,7 @@
   <div class="avatar">K</div>
 </header>
 
-<!-- ══════════════════════════════════════════════════════
-     SCREEN 1: Marketing preferences (top level)
-══════════════════════════════════════════════════════ -->
+<!-- SCREEN 1: Marketing preferences -->
 <div class="page active" id="screen-mktg">
 
   <button class="back-btn" onclick="window.location='index.html'">
@@ -116,19 +47,16 @@
 
   <h1 class="page-title">Marketing preferences</h1>
 
-  <!-- Marketing -->
   <p class="section-label">Marketing</p>
   <div class="card">
     <div class="card-row">
       <div class="card-text">
         <p>Keep up to date with what's coming up on DAZN, special offers, product news and more.</p>
       </div>
-      <!-- Only label change from existing: "Manage notifications" → "Manage preferences" -->
       <button class="btn-outline" onclick="goTo('screen-manage')">Manage preferences</button>
     </div>
   </div>
 
-  <!-- Other — unchanged -->
   <p class="section-label">Other</p>
   <div class="card">
     <div class="card-row">
@@ -139,16 +67,10 @@
     </div>
   </div>
 
-  <div class="annotation">
-    <strong>What changed from existing</strong>
-    The Marketing preferences page is unchanged except the button label: "Manage notifications" becomes "Manage preferences" to reflect that the sub-page now covers notification channel settings AND data sharing permissions. Tap the button to see the sub-page.
-  </div>
 </div>
 
 
-<!-- ══════════════════════════════════════════════════════
-     SCREEN 2: Manage preferences (sub-page)
-══════════════════════════════════════════════════════ -->
+<!-- SCREEN 2: Manage preferences -->
 <div class="page" id="screen-manage">
 
   <button class="back-btn" onclick="goTo('screen-mktg')">
@@ -158,11 +80,6 @@
 
   <h1 class="page-title">Manage preferences</h1>
 
-  <div class="rename-callout">
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#7a5c00"/><path d="M7 6.5v4M7 4.5v.5" stroke="#7a5c00" stroke-width="1.2" stroke-linecap="round"/></svg>
-    Page renamed from "Manage notifications" to reflect the new Data sharing section
-  </div>
-
   <!-- Email accordion -->
   <div class="accordion" id="acc-email">
     <div class="accordion-header" onclick="toggleAccordion('acc-email')">
@@ -171,16 +88,14 @@
     </div>
     <div class="accordion-body">
 
-      <!-- Master toggle -->
       <div class="master-toggle-row">
         <span class="master-toggle-label">Turn all on/off</span>
         <label class="toggle" aria-label="Turn all email on or off">
-          <input type="checkbox" id="email-all">
+          <input type="checkbox">
           <div class="toggle-track"><div class="toggle-thumb"></div></div>
         </label>
       </div>
 
-      <!-- What's on DAZN -->
       <div class="sub-heading">What's on DAZN</div>
       <div class="sub-desc">Choose which updates you want to get about DAZN</div>
 
@@ -214,7 +129,6 @@
         </label>
       </div>
 
-      <!-- About DAZN partners & affiliates -->
       <div class="sub-heading">About DAZN partners &amp; affiliates</div>
       <div class="sub-desc">Choose which updates you want to get about our partners</div>
 
@@ -298,8 +212,8 @@
         </label>
       </div>
 
-    </div><!-- /accordion-body email -->
-  </div><!-- /accordion email -->
+    </div>
+  </div>
 
   <!-- Push accordion -->
   <div class="accordion" id="acc-push">
@@ -348,10 +262,10 @@
     </div>
   </div>
 
-  <!-- Data sharing accordion — NEW -->
-  <div class="accordion data-sharing-accordion" id="acc-data">
+  <!-- Data sharing accordion -->
+  <div class="accordion" id="acc-data">
     <div class="accordion-header" onclick="toggleAccordion('acc-data')">
-      <span>Data sharing <span class="badge-new">New</span></span>
+      Data sharing
       <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div class="accordion-body">
@@ -362,7 +276,7 @@
       <div class="partner-row">
         <div class="card-text">
           <div class="partner-name">FIFA</div>
-          <div class="partner-desc">Let DAZN share your FIFA+ viewing data with FIFA so they can personalise your experience across their products. This is separate from FIFA marketing emails.</div>
+          <div class="partner-desc">Let DAZN share your FIFA+ viewing data with FIFA so they can personalise your experience across their products.</div>
           <div class="consent-state">
             <div class="consent-dot" id="data-dot"></div>
             <span id="data-state-label">Opted out</span>
@@ -375,14 +289,9 @@
       </div>
 
     </div>
-  </div><!-- /accordion data -->
-
-  <div class="annotation">
-    <strong>What changed from existing</strong>
-    The Email, Push and SMS accordions are identical to today. A new "Data sharing" accordion is added at the bottom — same visual pattern, same interaction model. The page is renamed from "Manage notifications" to "Manage preferences" to cover the broader scope. The FIFA data sharing toggle appears only here, distinct from FIFA marketing emails (which remain in the Email accordion above).
   </div>
-</div><!-- /screen-manage -->
 
+</div>
 
 <footer>
   <a href="#">Help</a>
@@ -401,24 +310,15 @@ function goTo(id) {
 }
 
 function toggleAccordion(id) {
-  const acc = document.getElementById(id);
-  acc.classList.toggle('open');
+  document.getElementById(id).classList.toggle('open');
 }
 
 function updateDataState() {
-  const toggle = document.getElementById('data-toggle');
-  const dot = document.getElementById('data-dot');
-  const label = document.getElementById('data-state-label');
-  if (toggle.checked) {
-    dot.classList.add('on');
-    label.textContent = 'Opted in';
-  } else {
-    dot.classList.remove('on');
-    label.textContent = 'Opted out';
-  }
+  const on = document.getElementById('data-toggle').checked;
+  document.getElementById('data-dot').classList.toggle('on', on);
+  document.getElementById('data-state-label').textContent = on ? 'Opted in' : 'Opted out';
 }
 
-// Auto-open the data sharing accordion when page loads so it's visible
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('acc-data').classList.add('open');
 });
